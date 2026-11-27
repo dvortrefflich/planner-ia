@@ -425,5 +425,6 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
-FASES.md # Notas personales.
-FASES.md
+# Notas personales.
+FASES.md 
+
