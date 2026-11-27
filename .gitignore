@@ -425,17 +425,5 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
-
-#	Fase			Horas	Lo que aprendes
-
-
-0	Planificación de PM		2		PRD, backlog, repo, estrategia de ramas
-1	API + SQL en local		8		endpoints, REST, Postman, Docker, tablas, migraciones, JOINs
-2	Tests + PRs + CI		5		tests, code review, GitHub Actions, conflictos
-3	LLM						5		API externa, JSON, errores, coste, evals
-4	Frontend				4		componentes, llamadas a la API, CORS
-5	Despliegue				7		contenedores, cloud, staging/prod, secretos, CD, logs
-6	MCP + cierre			4		MCP, documentación, demo
-
-
-	Total				~35 h	f
+FASES.md # Notas personales.
+FASES.md
