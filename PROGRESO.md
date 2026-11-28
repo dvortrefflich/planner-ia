@@ -61,6 +61,21 @@ Fase 1: instalar Docker Desktop y levantar PostgreSQL en un contenedor.
 - Archivo bloqueado → un proceso lo usa. PID = DNI de un proceso. Proceso zombie → Administrador de tareas.
 - "En mi máquina funciona" → "¿funciona en una build limpia / en el CI?"
 
+### Docker
+- Imagen = plantilla (prefab), se descarga de Docker Hub. Contenedor = instancia en marcha; se enciende/apaga (Docker Desktop → Containers).
+- docker-compose.yml = configuración del entorno Dev como código: cualquiera lo levanta con "Compose Up".
+- YAML: nombre: valor; la indentación indica jerarquía (como la Hierarchy de Unity).
+- Puerto 5432 = puerta de Postgres. Volumen = "disco externo": los datos sobreviven aunque se borre el contenedor.
+- Versión fija (postgres:17), nunca latest.
+- Variables de entorno: ${...} en el compose, valores reales en .env (ignorado por Git).
+- Docker en mi portátil = mi taller (Dev). Los usuarios nunca lo tocan: en Prod la API va en Azure y la BBDD en Neon.
+
+### Git (lo aprendido hoy)
+- Mi main local y el main de GitHub (origin/main) son copias distintas; solo se igualan con push/pull. Git es distribuido.
+- Una rama es solo una etiqueta que señala un commit.
+- Antes de crear archivos, comprobar que VS Code tiene abierta C:\dev\planner-ia (título de la ventana).
+- Para crear una PR hay que tener la sesión iniciada en GitHub en el navegador.
+
 ## Decisiones tomadas
 - Windows; cloud Azure (Container Apps); portátil personal → Docker Desktop gratis.
 - Proyecto en C:\dev\planner-ia (ruta sin espacios).
