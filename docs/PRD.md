@@ -40,3 +40,9 @@ Una sola persona (yo). Sin login, sin multiusuario.
 | Scope creep (ir añadiendo cosas) | Todo lo nuevo va al backlog como v2 |
 | Filtrar un secreto en el repo público | Secretos solo en GitHub Environments y Azure; revisar el diff antes de cada commit |
 | Bloquearme en lo técnico y abandonar | Pasos pequeños, sesiones que cierran algo, PROGRESO.md para retomar |
+
+## Flujo de trabajo
+- Estrategia de ramas: **GitHub Flow**.
+- `main` siempre funciona y se despliega automáticamente a Staging.
+- Cada cambio se hace en una rama corta (`feature/`, `fix/`, `docs/`, `chore/`) y entra en `main` mediante Pull Request.
+- Producción se despliega al crear una release (v1.0, v1.1…), con aprobación manual.
