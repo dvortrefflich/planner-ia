@@ -1,64 +1,75 @@
 # PROGRESO — Planner con IA
 
 ## Fase actual
-Fase 0 · Planificación como PM
+Fase 1 · API + SQL en local (sin empezar)
 
 ## Último paso completado
-- Primer ciclo completo add → commit → push.
-- FASES.md (chuleta personal) ignorado vía .gitignore, tras corregir dos errores (contenido pegado en .gitignore; comentario a mitad de línea).
-- Proyecto Planner.Api creado en src/ (plantilla ASP.NET Core Empty) con un endpoint GET / que responde un saludo. Funciona en local (F5) y está subido a GitHub.
+✅ Fase 0 cerrada:
+- Herramientas: Git, .NET 10 SDK, VS Code + C# Dev Kit.
+- Repo público `planner-ia` con PRD (docs/PRD.md) y estrategia de ramas en el README.
+- Proyecto `src/Planner.Api` con endpoint GET / funcionando en local.
+- Backlog en GitHub Projects: issues por fase (épicas), milestones v1/v2, vistas Board/Table/Roadmap con Start/Target/Closing date.
+- Primera rama + primera PR (#12) mergeada.
 
 ## Siguiente paso
-PRD de una página → backlog en GitHub Projects → estrategia de ramas.
+Fase 1: instalar Docker Desktop y levantar PostgreSQL en un contenedor.
 
 ## Dudas pendientes
-- Explicar con mis palabras: solution vs proyecto vs endpoint.
+-
 
 ## Conceptos aprendidos
 ### Herramientas
-- SDK (kit para fabricar software) vs runtime (solo para ejecutarlo).
+- SDK (fabricar software) vs runtime (solo ejecutarlo).
 - PATH: lista de carpetas donde Windows busca programas; cada programa la copia al abrirse → reiniciar tras instalar.
-- Workspace de VS Code = la carpeta abierta. Abrir siempre C:\dev\planner-ia (File → Open Folder) para que panel y terminal apunten al repo.
-- Paleta de comandos: Ctrl+Shift+P. Buscar archivos: Ctrl+P.
-- Prefiero aprender por la interfaz (UX); los comandos solo para reconocerlos, no para memorizarlos.
+- Workspace de VS Code = carpeta abierta. Abrir siempre C:\dev\planner-ia.
+- Ctrl+Shift+P (paleta de comandos), Ctrl+P (buscar archivos), Ctrl+Shift+V (vista previa Markdown).
+- Prefiero aprender por la interfaz; los comandos solo para reconocerlos.
 
 ### Git y GitHub
-- Git (historial local) vs GitHub (nube + PRs, issues, Projects, Actions). Commit = Git; PR = GitHub.
-- Repositorio = carpeta + historial. La carpeta oculta .git ES el repositorio. Sin .git → "fatal: not a git repository".
-- Remoto (GitHub, "origin") vs local. clone = traer el repo por primera vez.
-- add (staging: elegir qué entra en la foto) → commit (guardar la foto en local) → push (subirla a GitHub). Sin push, si se rompe el portátil, se pierde.
-- Sync Changes = pull (bajar lo nuevo) + push (subir lo mío).
-- git status: "ahead of origin/main by 1 commit" = commits sin subir; "up to date" = igual que GitHub; "working tree clean" = sin cambios.
-- Letras del panel: U (untracked), A (added), M (modified). main* = cambios sin commit.
-- Historial: sección Graph, Timeline, "X commits" en GitHub. Hash = DNI de un commit. Una versión del historial es de solo lectura.
-- Diff: comparación antes/después (rojo = quitado, verde = añadido). Mirarlo SIEMPRE antes de descartar o hacer commit.
-- Discard Changes borra cambios sin commit para siempre: no se puede deshacer.
-- Mensaje de commit: corto, imperativo, qué cambia ("Añade…", "Corrige…"). Un commit = un cambio con sentido.
-- .gitignore: lista de NOMBRES/patrones de archivos que Git ignora, no contenido. Comentarios (#) solo al inicio de línea.
-- Fix forward: corregir con un commit nuevo. Lo que se sube a un repo público queda en el historial.
+- Git (historial local) vs GitHub (nube + PRs, issues, Projects, Actions).
+- Repositorio = carpeta + historial; .git ES el repositorio. Remoto = origin. clone = traerlo por primera vez.
+- add (staging) → commit (foto en local) → push (subir). Sin push, si se rompe el portátil, se pierde.
+- Sync Changes = pull + push. Publish Branch = crear la rama en GitHub + push.
+- Letras: U (untracked), A (added), M (modified). main* = cambios sin commit.
+- Diff: mirarlo SIEMPRE antes de descartar o hacer commit. Discard Changes no se puede deshacer.
+- Commit: corto, imperativo, qué cambia. Un commit = un cambio con sentido.
+- .gitignore: nombres/patrones, no contenido. Comentarios (#) solo al inicio de línea. Solo afecta a archivos NO trackeados; si ya están en un commit → git rm --cached + .gitignore.
+- Quitar un archivo de un commit: antes del commit (Unstage), commit sin push (Undo Last Commit), ya pusheado (fix forward). Un secreto subido se ROTA, no basta con borrarlo.
+- Rama = línea de trabajo paralela. Merge = fusionarla de vuelta. Merge commit = punto de unión en el Graph.
+- PR = petición para mergear una rama en main (base). NO es un deploy. La PR sigue a la rama: los nuevos push la actualizan solos.
+- Conflicto de merge: dos ramas cambian las mismas líneas → hay que resolverlo a mano.
+- Issues y PRs comparten numeración (#12).
+- "Trackeado" = Git ya lo vigila (está en un commit).
+
+### Gestión del proyecto
+- PRD = qué y por qué (nunca cómo). Roadmap = versiones a alto nivel. Backlog = WBS viva y priorizada.
+- Waterfall (plan grande y fijo) vs agile (documentos pequeños y vivos).
+- GitHub: Issue = ticket; Milestone = release (v1/v2); Project = tablero (vista sobre los issues).
+- Épicas al inicio; desglose en tareas al empezar cada fase.
+- AuthN (autenticación: ¿puedes entrar?) vs AuthZ (autorización: ¿qué datos puedes ver?).
 
 ### .NET y la API
-- Producto ≠ proyecto. Solution = el producto entero (lista de proyectos). Proyecto = pieza que se compila por separado (Api, Web, Tests, Mcp), como cliente/servidor de un juego multijugador.
-- Archivos: .sln/.slnx (solution), .csproj (ficha del proyecto: versión de .NET, tipo, paquetes NuGet), Program.cs (punto de entrada y endpoints), appsettings.json (configuración), appsettings.Development.json (ajustes solo de Dev), launchSettings.json (cómo arrancar en local: puerto, entorno).
-- bin/ (programa compilado) y obj/ (archivos intermedios): se generan al compilar, no se suben. Regla: en Git va lo que escribe una persona, no lo que genera una máquina.
-- Compilar (build) + ejecutar (run) = el Play de Unity (F5). Parar con Shift+F5.
-- API = programa que espera peticiones. Endpoint = una "ventanilla" con dirección y función. Front, Postman y Claude Desktop hablan con la API; nunca con la base de datos directamente.
-- URL = protocolo (http/https) + máquina (localhost = este ordenador) + puerto (:5139, la "puerta") + ruta (/ = endpoint).
-- 404 = ese endpoint no existe.
+- Producto ≠ proyecto. Solution = producto (lista de proyectos). Proyecto = pieza compilada por separado.
+- .sln/.slnx, .csproj, Program.cs, appsettings(.Development).json, launchSettings.json.
+- bin/ y obj/: generados al compilar, no se suben. En Git va lo que escribe una persona.
+- API = torre de control: front, Postman y Claude Desktop hablan con ella por endpoints; solo ella habla con la base de datos.
+- app.MapGet("/", ...) = endpoint GET en la ruta "/". URL = protocolo + máquina + puerto + ruta. localhost = este ordenador. 404 = endpoint no existe.
+- Connection string = dirección + credenciales de una base de datos. Nunca en el repo.
 
-### Leer errores y logs
-- Log: fecha/hora + nivel ([info], [warn], [error], fatal).
-- Error: la primera línea dice qué pasa; el nombre/código técnico es lo que se busca en Google. En bloques largos, separar errores (severity 8) de avisos y reintentos (severity 4).
-- Archivo bloqueado ("is open in another program" / "locked by"): un proceso lo está usando. PID = DNI de un programa en marcha. Proceso zombie = ejecución vieja que sigue viva → Administrador de tareas (Ctrl+Shift+Esc) → Finalizar tarea. Plan B para mover: copiar en vez de cortar.
-- "En mi máquina funciona" → preguntar: "¿funciona en una build limpia / en el CI?"
+### Errores y logs
+- Log: fecha/hora + nivel ([info], [warn], [error], fatal). Error: la primera línea dice qué pasa.
+- Archivo bloqueado → un proceso lo usa. PID = DNI de un proceso. Proceso zombie → Administrador de tareas.
+- "En mi máquina funciona" → "¿funciona en una build limpia / en el CI?"
 
 ## Decisiones tomadas
-- Windows como sistema de desarrollo.
-- Cloud: Azure (Azure Container Apps), porque es la que usa mi equipo en Publicis.
-- Portátil personal → Docker Desktop gratis para uso personal.
-- Proyecto en C:\dev\planner-ia (ruta sin espacios; mi carpeta de usuario tiene un espacio).
-- Sin GitHub Copilot: el código lo escribo yo para aprender.
-- Repo público: portfolio visible, protección de main gratis. Riesgo asumido: nunca subir secretos (→ futuro ADR).
-- FASES.md es una nota personal: fuera del repo vía .gitignore.
-- Estructura: código en src/ (src/Planner.Api); los tests irán en otra carpeta (Fase 2).
-- El "Hola mundo" es el primer endpoint de la API real, no un experimento aparte: se queda y evolucionará en la Fase 1.
+- Windows; cloud Azure (Container Apps); portátil personal → Docker Desktop gratis.
+- Proyecto en C:\dev\planner-ia (ruta sin espacios).
+- Sin GitHub Copilot.
+- Repo público (portfolio + protección de main gratis). Riesgo: nunca subir secretos (→ ADR).
+- FASES.md fuera del repo vía .gitignore.
+- Código en src/; tests en otra carpeta (Fase 2).
+- El Hola mundo es el primer endpoint real de la API.
+- El PRD lo redacta el mentor; yo debo saber explicar sus decisiones clave (1 usuario sin login, LLM antes que front, criterio de terminado comprobable).
+- Multiusuario con login → v2 (estimado +10-15 h, 30-40 % del proyecto; riesgo de seguridad).
+- Estrategia de ramas: GitHub Flow. Prefijos feature/, fix/, docs/, chore/. Ramas cortas, se borran tras el merge.
+- Backlog: épicas por fase, milestones v1/v2, Roadmap con Start/Target date (Closing date manual).
