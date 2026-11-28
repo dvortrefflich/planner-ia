@@ -76,6 +76,21 @@ Fase 1: instalar Docker Desktop y levantar PostgreSQL en un contenedor.
 - Antes de crear archivos, comprobar que VS Code tiene abierta C:\dev\planner-ia (título de la ventana).
 - Para crear una PR hay que tener la sesión iniciada en GitHub en el navegador.
 
+### EF Core y base de datos
+- ORM (EF Core) = traductor entre objetos C# y tablas SQL. Como serializar a JSON, pero a filas.
+- Entidad = clase que representa una fila. Propiedades { get; set; } → columnas (los campos sin get/set no cuentan).
+- Id = clave primaria (el DNI de cada fila). ProjectId = clave foránea (el puente entre tablas).
+- ? = puede estar vacío (null) → columna opcional.
+- No llamar Task/TaskStatus a mis clases: ya existen en C#.
+- DbContext = el "responsable" de la base de datos; DbSet = cada tabla.
+- Program.cs: builder (preparar/registrar herramientas) → app (funcionar). AddDbContext = inyección de dependencias.
+- Connection string = dirección + credenciales. En Dev: User Secrets (fuera del repo). El código solo pide "Planner"; cada entorno la guarda en su sitio.
+- NuGet = gestor de paquetes de .NET. "Latest" no siempre es lo correcto: versión compatible con mi .NET (10.x).
+- Migración = control de versiones de la estructura de la BBDD. Up() aplica, Down() deshace. migrations add (escribe la receta) → database update (la ejecuta).
+- Un "fail" en un log no siempre es un error real: leer qué falló y cómo termina.
+- Si la interfaz y la fuente no coinciden, preguntar a la fuente (git status, SQL).
+- Conocimiento general (clases, herencia) vs específico de una librería (se consulta en la documentación) → ramp-up al estimar.
+
 ## Decisiones tomadas
 - Windows; cloud Azure (Container Apps); portátil personal → Docker Desktop gratis.
 - Proyecto en C:\dev\planner-ia (ruta sin espacios).
@@ -88,3 +103,6 @@ Fase 1: instalar Docker Desktop y levantar PostgreSQL en un contenedor.
 - Multiusuario con login → v2 (estimado +10-15 h, 30-40 % del proyecto; riesgo de seguridad).
 - Estrategia de ramas: GitHub Flow. Prefijos feature/, fix/, docs/, chore/. Ramas cortas, se borran tras el merge.
 - Backlog: épicas por fase, milestones v1/v2, Roadmap con Start/Target date (Closing date manual).
+- StartingDate → v2 (toca filtros, IA y frontend).
+- Nombres TaskItem / TaskItemStatus para evitar choques con C#.
+- Paquetes EF Core en versión 10.x (compatibles con .NET 10 LTS).
